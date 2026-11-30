@@ -19,7 +19,7 @@ resource "azurerm_resource_group" "lab" {
   tags     = local.tags
 }
 
-  resource "azurerm_log_analytics_workspace" "logs" {
+resource "azurerm_log_analytics_workspace" "logs" {
   name                = "log-${var.prefix}"
   location            = azurerm_resource_group.lab.location
   resource_group_name = azurerm_resource_group.lab.name
