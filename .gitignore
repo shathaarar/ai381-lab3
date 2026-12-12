@@ -18,3 +18,10 @@ infra/*.tfstate*
 infra/backend.hcl
 infra/terraform.tfvars
 infra/tfplan
+infra-local/.terraform/
+infra-local/*.tfstate
+infra-local/*.tfstate.*
+infra-local/terraform.tfvars
+infra-local/tfplan
+infra-local/plan.txt
+infra-local/plan-comment.md
