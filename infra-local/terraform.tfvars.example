@@ -1,0 +1,7 @@
+owner     = "shathaarar"
+prefix    = "ai381-shatha"
+image     = "ghcr.io/shathaarar/ai381-lab3"
+image_tag = "cb8bada"
+
+# Windows only (PowerShell or Git Bash). Remove this line on Linux, macOS and WSL:
+docker_host = "npipe:////./pipe/docker_engine"

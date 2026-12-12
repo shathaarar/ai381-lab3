@@ -1,0 +1,71 @@
+# Lab 4 local path: validate and plan on GitHub; apply only on the laptop.
+name: terraform-local
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "infra-local/**"
+      - ".github/workflows/terraform-local.yml"
+  push:
+    branches: [main]
+    paths:
+      - "infra-local/**"
+      - ".github/workflows/terraform-local.yml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra-local
+    env:
+      TF_VAR_owner: ${{ github.repository_owner }}
+      TF_VAR_prefix: ai381-shatha
+      TF_VAR_image: ghcr.io/shathaarar/ai381-lab3
+      TF_VAR_image_tag: cb8bada
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Initialize
+        run: terraform init -input=false
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Scan Terraform configuration
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          scan-type: config
+          scan-ref: infra-local
+          exit-code: "1"
+          severity: HIGH,CRITICAL
+
+      - name: Create Terraform plan
+        run: terraform plan -input=false -no-color | tee plan.txt
+
+      - name: Comment plan on pull request
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          {
+            echo '### Terraform plan (local Docker)'
+            echo '```'
+            cat plan.txt
+            echo '```'
+          } > plan-comment.md
+          gh pr comment "$PR_NUMBER" --body-file plan-comment.md
