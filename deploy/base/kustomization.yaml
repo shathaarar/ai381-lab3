@@ -11,4 +11,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/shathaarar/ai381-lab3
-    newTag: cb8bada
+    newTag: 73e9b48
