@@ -25,3 +25,4 @@ infra-local/terraform.tfvars
 infra-local/tfplan
 infra-local/plan.txt
 infra-local/plan-comment.md
+llm/.env
