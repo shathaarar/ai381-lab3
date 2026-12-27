@@ -50,6 +50,16 @@ Command: `python -m llm.benchmark` (default: 8 requests per level, max 128 token
 - Golden evaluation, CI pass/fail, guardrails
 - Grafana token and latency panels, reflection
 
+## Verified completion evidence on 27 December 2026
+
+- Evaluation run 52134071854 passed at threshold 0.70. Both the exact-keyword rate and the judge score were 23/24, or 95.83%. Arabic was 7/7 and English 16/17. CI excluded the two tool questions. The English DSL price answer failed. These scores do not establish general language accuracy or citation correctness.
+- Run 52135849901 failed at the evaluation step with the manually selected threshold 0.99. The normal release threshold remains 0.70.
+- The final live agent demonstration used qwen2.5:1.5b from the project deployment to limit resource use. The earlier serving benchmarks and the CI evaluation used qwen2.5:3b. Explain this difference in the video.
+- Trace 9b0dd2dc succeeded in 90.864 seconds with 1,294 total tokens across two LLM calls, 595 and 699. Retrieval took about 0.19 seconds and the predict_churn tool span about 3.84 seconds. The actual tool returned probability 0.827 from model version 73e9b48. The answer's file.md citation is a placeholder and is not a verified source.
+- All three live refusal demonstrations succeeded, including the additional Arabic injection pattern.
+- Both Grafana charts were visually verified after moving the gateway into the monitoring namespace. Generated-token throughput showed a peak around 0.66 tokens/second during the demonstration, and the p95 latency chart was around 4.8–4.9 seconds. These are approximate dashboard readings for the short greeting requests, not the agent trace duration or a repeat of the earlier benchmark. No recent requests can produce zero throughput while historical data remains visible.
+- Save the trace and dashboard screenshots, then record the required identity, face, voice and reflection and submit the video plus repo.txt on Teams.
+
 ## Part 3 — Agent observations
 
 - English Fiber 100 price question unexpectedly called `predict_churn` with invented customer details and answered the wrong question. This is a tool-selection failure.
