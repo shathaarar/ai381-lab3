@@ -2,7 +2,7 @@
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
-# Reuse the cached Lab 5 Python image to run the provided lightweight gateway.
+# Run the monitoring gateway using the cached Lab 5 Python image.
 gateway_image=$(kubectl -n churn get deployment churn-api -o jsonpath='{.spec.template.spec.containers[0].image}')
 kubectl -n monitoring create configmap lab6-gateway-code \
   --from-file=gateway.py=llm/gateway.py --dry-run=client -o yaml | kubectl apply -f -
