@@ -40,6 +40,16 @@ The workflow also supports manual dispatch with a min_quality input. After the n
 
 ## Monitoring
 
+### Verified WSL setup
+
+The host gateway could not be reached from Minikube using either host.minikube.internal or the WSL address. The working setup runs the provided gateway inside the monitoring namespace, reusing the cached Lab 5 API image for its Python runtime. A ServiceMonitor scrapes it over the cluster network.
+
+```bash
+bash scripts/lab6-monitoring.sh
+```
+
+The script applies the gateway ConfigMap, Deployment, Service, ServiceMonitor and dashboard, sends six real model requests and opens Grafana through port 3001. Open http://localhost:3001/d/ai381-llm-ops/ai381-lab-6-llm-operations. Keep the terminal open for the port-forward. Both charts were visually verified with data. Use the original host-gateway procedure below only when host connectivity works.
+
 The gateway must be reachable from Minikube at host.minikube.internal:8001. Generate requests through the gateway before viewing the panels.
 
 ```bash
